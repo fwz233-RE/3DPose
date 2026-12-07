@@ -1,0 +1,22 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+
+This project ("3DPose") and its bundled 3D mannequin assets are licensed under the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+To view the full legal code of this license, visit:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Summary (not a substitute for the full legal code):
+- Attribution (BY): You must give appropriate credit, provide a link to the license,
+  and indicate if changes were made.
+- NonCommercial (NC): You may not use the material for commercial purposes.
+- ShareAlike (SA): If you remix, transform, or build upon the material, you must
+  distribute your contributions under the same license as the original.
+
+Third-Party Attributions & Upstream Licenses:
+This repository bundles or adapts concepts/assets from the following open-source
+projects (see THIRD_PARTY_NOTICES.md for details):
+1. jtydhr88/pose-three — MIT License (stylized humanoid rig & CCD-IK concepts)
+2. 33rd-kk/poseorbit — Apache License 2.0 (CPU ONNX 133-point 3D pose extraction architecture)
+3. Miatoo/Ingbord — CC BY-NC-SA 4.0 (bundled realistic humanoid base models:
+   public/models/human_male.glb and public/models/human_female.glb)

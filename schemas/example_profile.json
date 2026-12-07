@@ -1,0 +1,92 @@
+{
+  "project_name": "generic-action-project-template",
+  "cast": {
+    "lead_female": {
+      "model": "/models/anime_female.fbx",
+      "height_cm": 172,
+      "clay_value": 0.82,
+      "footwear": {
+        "heel_height_cm": 10,
+        "sole_thickness_cm": 0.5,
+        "ground_snap": "floor"
+      },
+      "proxies": [
+        {
+          "id": "long_hair_volume",
+          "attach_bone": "Head",
+          "shape": "capsule",
+          "size_cm": [20, 72, 12],
+          "offset_cm": [0, -32, -10],
+          "rotation_deg": [10, 0, 0],
+          "clay_value": 0.66
+        }
+      ],
+      "character_card": "@CharacterCardLead"
+    },
+    "antagonist_male": {
+      "model": "/models/human_male.glb",
+      "height_cm": 182,
+      "clay_value": 0.44,
+      "footwear": {
+        "heel_height_cm": 3,
+        "ground_snap": "floor"
+      },
+      "character_card": "@CharacterCardAntagonist"
+    }
+  },
+  "props_catalog": {
+    "baton_55cm": {
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "size_cm": [2.8, 55, 2.8],
+          "offset_cm": [0, 22, 0],
+          "clay_value": 0.28
+        }
+      ]
+    },
+    "half_brick_12cm": {
+      "primitives": [
+        {
+          "shape": "box",
+          "size_cm": [12, 5.5, 11.5],
+          "clay_value": 0.35
+        }
+      ]
+    },
+    "pipe_wrench_45cm": {
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "size_cm": [3.0, 42, 3.0],
+          "offset_cm": [0, 16, 0],
+          "clay_value": 0.30
+        },
+        {
+          "shape": "box",
+          "size_cm": [8.5, 6.0, 4.0],
+          "offset_cm": [1.5, 36, 0],
+          "clay_value": 0.26
+        }
+      ]
+    },
+    "slim_device_15cm": {
+      "primitives": [
+        {
+          "shape": "box",
+          "size_cm": [7.5, 15.2, 0.9],
+          "clay_value": 0.32
+        }
+      ]
+    }
+  },
+  "downstream": {
+    "driver": "google_flow_browser",
+    "prompt_prefix": "Follow the exact 3D camera perspective, character blocking, body pose, limb occlusion, and prop proportions of the reference clay mannequin render."
+  },
+  "qa_checklist": [
+    "Pose, camera focal perspective, and limb overlap match the 3D clay reference.",
+    "Prop/weapon physical length relative to character height matches the 3D clay reference.",
+    "Character outfit details and hair length strictly match the bound character card with zero hallucinated zippers or background gibberish text."
+  ]
+}

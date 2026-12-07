@@ -1,0 +1,129 @@
+{
+  "stage": {
+    "background_grey": 0.85,
+    "ground_grey": 0.74,
+    "light_preset": "studio"
+  },
+  "actors": [
+    {
+      "id": "hero",
+      "model": "/models/anime_female.fbx",
+      "height_cm": 172,
+      "position_cm": [-32, 0, 10],
+      "yaw_deg": 72,
+      "clay_value": 0.82,
+      "footwear": {
+        "heel_height_cm": 10,
+        "sole_thickness_cm": 0.5,
+        "ground_snap": "floor"
+      },
+      "pose": {
+        "type": "preset",
+        "preset": "combat_guard",
+        "hands": { "left": "grip", "right": "grip" }
+      }
+    },
+    {
+      "id": "opponent",
+      "model": "/models/human_male.glb",
+      "height_cm": 182,
+      "position_cm": [38, 0, -8],
+      "yaw_deg": -108,
+      "clay_value": 0.44,
+      "footwear": {
+        "heel_height_cm": 3,
+        "ground_snap": "floor"
+      },
+      "pose": {
+        "type": "preset",
+        "preset": "punch_cross",
+        "hands": { "left": "fist", "right": "fist" }
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "rod_55cm",
+      "primitives": [
+        {
+          "shape": "cylinder",
+          "size_cm": [2.8, 55, 2.8],
+          "offset_cm": [0, 22, 0],
+          "clay_value": 0.28
+        }
+      ],
+      "attach": {
+        "actor_id": "hero",
+        "bone": "RightHand",
+        "rotation_deg": [90, 0, 0]
+      }
+    }
+  ],
+  "constraints": [
+    {
+      "type": "ik_pin",
+      "actor_id": "hero",
+      "limb": "left_arm",
+      "target_actor_id": "opponent",
+      "target_bone": "RightForeArm"
+    },
+    {
+      "type": "look_at",
+      "actor_id": "hero",
+      "target_actor_id": "opponent",
+      "target_bone": "Head"
+    }
+  ],
+  "shots": [
+    {
+      "id": "s01_two_shot_35mm",
+      "aspect": "16:9",
+      "focal_mm": 35,
+      "framing": {
+        "include_actors": ["hero", "opponent"],
+        "shot_size": "ws",
+        "azimuth_deg": 18,
+        "elevation_deg": -8
+      },
+      "passes": ["clay", "depth", "normal", "openpose"]
+    },
+    {
+      "id": "s02_ots_50mm",
+      "aspect": "3:4",
+      "focal_mm": 50,
+      "framing": {
+        "target_actor_id": "hero",
+        "shot_size": "ms",
+        "azimuth_deg": 42,
+        "elevation_deg": 4
+      },
+      "passes": ["clay"]
+    },
+    {
+      "id": "s03_wrist_lock_85mm",
+      "aspect": "16:9",
+      "focal_mm": 85,
+      "framing": {
+        "target_actor_id": "opponent",
+        "target_bone": "RightForeArm",
+        "shot_size": "cu",
+        "azimuth_deg": 12,
+        "elevation_deg": 10
+      },
+      "passes": ["clay"]
+    },
+    {
+      "id": "s04_heel_stance_50mm",
+      "aspect": "16:9",
+      "focal_mm": 50,
+      "framing": {
+        "target_actor_id": "hero",
+        "target_bone": "LeftFoot",
+        "shot_size": "cu",
+        "azimuth_deg": 30,
+        "elevation_deg": 8
+      },
+      "passes": ["clay"]
+    }
+  ]
+}

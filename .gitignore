@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.vite/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local test renders, user reference images, and generated outputs
+output/
+
+# Optional external reference clones (not part of this repository)
+pose-three/
+poseorbit/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
