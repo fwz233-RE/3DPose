@@ -6,6 +6,8 @@
 
 `3DPose` is a 100% project-agnostic, interface-driven 3D staging engine built for AI Agents (CLI + persistent HTTP JSON server + headless WebGL). Instead of relying on text prompts that suffer from pose homogenization and perspective drift, an Agent can extract 133-point 3D poses from reference images or video timestamps on CPU, apply physical constraints (footwear heel height, ground snapping, multi-actor IK pinning, metric-scale props), render multi-camera studio clay / depth / normal / OpenPose passes with automated framing diagnostics, and feed the verified 3D clay renders straight into any downstream image or video generator.
 
+> **Using with an AI Agent?** Point your Agent to [`SKILL.md`](./SKILL.md) in the repository root (or install this repo as an Agent Skill). It contains the full zero-pollution external-workspace workflow, coordinate conventions, 52-bone schema, presets, constraints, and troubleshooting recipes so any Agent can drive `3DPose` directly from your content project folder.
+
 ---
 
 ## Why 3DPose? (Comparison Against Reference Open-Source Projects)
@@ -39,6 +41,7 @@ During the design of `3DPose`, we audited existing open-source 3D pose and AI st
 
 ## Architecture
 
+- `SKILL.md` — Self-contained AI Agent skill and complete operator reference (CLI/HTTP entrances, coordinate system, 52 canonical bone names, presets, footwear/props/IK schema, self-audit and troubleshooting playbook).
 - `extractor/` — Standalone Python CPU ONNX 133-point (`COCO-WholeBody`: body, feet, face, and 42 finger joints) 3D pose extractor supporting single images, multi-timestamp MP4 videos, and a local CORS HTTP API.
 - `src/` — Generic Three.js TypeScript WebGL engine (`1 world unit = 1 cm`):
   - `RigLoader.ts`: `.fbx / .glb / .gltf / .vrm` humanoid loader with 52-bone canonical mapping, centimeter height normalization, and proxy volumes.

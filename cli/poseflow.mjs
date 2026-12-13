@@ -16,6 +16,7 @@
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import http from 'node:http'
+import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
@@ -511,7 +512,7 @@ async function runServe(port) {
 
       if (req.method === 'POST' && url.pathname === '/api/extract/image') {
         const body = await readJsonBody(req)
-        const tmpOut = path.join(ROOT_DIR, 'output', `.tmp_pose_${Date.now()}.json`)
+        const tmpOut = path.join(os.tmpdir(), `poseflow_tmp_pose_${Date.now()}.json`)
         await runPythonExtractor([
           'image',
           '--input',
